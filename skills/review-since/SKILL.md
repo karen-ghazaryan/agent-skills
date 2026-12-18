@@ -1,6 +1,7 @@
 ---
 name: review-since
 description: "Read-only review of changes since a fixed point (commit, branch, tag, or merge-base) on three separate axes: Correctness (bugs, security, concurrency, missing tests), Standards (the repo's documented conventions plus a small code-smell baseline), and Spec (does it do what the issue/spec asked?). Use when asked to review a branch, a PR, work-in-progress changes, or to \"review since X\"."
+license: MIT
 ---
 
 Read-only review of everything changed since a fixed point, on three independent axes:
@@ -21,7 +22,8 @@ Requires only `git`. Use `gh`, an issue-tracker tool, or sub-agents if available
 - Diff: `git diff $BASE` (committed + staged + unstaged). Check `git status --porcelain` for untracked files and include relevant ones. State whether uncommitted work is included.
 - Also capture `git log --oneline $BASE..HEAD` and `git diff --stat $BASE`.
 - Exclude noise: vendored code, lockfiles, generated code (e.g. `*.pb.go`, `*_gen.*`, mocks, minified or compiled assets).
-- Stop here on an empty diff. If it exceeds ~3000 changed lines, say so and offer to review by directory.
+- Stop only when there are neither tracked changes since the base nor relevant untracked files. If the tracked diff is empty, review relevant untracked files directly as new additions.
+- If the review exceeds about 3,000 changed lines, say so and offer to review by directory.
 
 ## 2. Find the spec
 
