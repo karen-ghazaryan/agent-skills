@@ -10,7 +10,17 @@ Skills I use with coding agents such as Claude Code and Codex. Each skill is a f
 
 ## Install
 
-Copy or symlink a skill folder (for example `skills/review-since`) into the location your agent reads.
+From your project folder, with Node.js installed, run:
+
+```sh
+npx skills add karen-ghazaryan/agent-skills --skill review-since
+```
+
+This uses [Vercel's Skills CLI](https://github.com/vercel-labs/skills) to install the latest version for the agents you choose. Add `--global` to install it for all your projects. Read the skill before using it.
+
+### Other ways to install
+
+**Manual copy.** Copy or symlink a skill folder (for example `skills/review-since`) into the location your agent reads.
 
 | Agent | Project | User (all projects) |
 |---|---|---|
@@ -19,7 +29,7 @@ Copy or symlink a skill folder (for example `skills/review-since`) into the loca
 
 To use one copy for both agents in a project, put it in `.agents/skills/<name>/` and symlink `.claude/skills/<name>` to it.
 
-To screen and install the reviewed version for a Codex project, run this from that project using [skill-pack](https://github.com/karen-ghazaryan/skill-pack).
+**Pinned and scanned.** To screen and install the reviewed version for a Codex project, run this from that project using [skill-pack](https://github.com/karen-ghazaryan/skill-pack).
 
 ```sh
 /path/to/skill-pack/skill-pack \
