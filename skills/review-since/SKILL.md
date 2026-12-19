@@ -64,8 +64,7 @@ Otherwise run them in sequence, finishing and writing down each axis's findings 
 Each axis gets the diff command, commit list, `--stat`, and these shared rules:
 
 > Read-only: do not edit files. Read surrounding code, not just the hunks.
-> Report each finding as:
-> `[blocker|major|minor|nit] [high|med|low confidence] path:line — claim. Evidence: <quoted code or rule>. Fix: <one line>.`
+> Record each finding with its severity (blocker, major, minor, or nit), confidence (high, medium, or low), file and line, a short title, the concrete impact, supporting code or rule, and a one-line fix.
 > Worst first, max 15 findings. If nothing is wrong, write "No findings"; do not pad.
 
 **Correctness**: logic errors and edge cases (null/empty, boundaries, off-by-one); error handling (swallowed or lost errors, wrong error types); concurrency (races, leaked threads/goroutines/tasks, missing cancellation or timeouts, lock ordering); security (injection, authn/authz gaps, secrets in code or logs, unvalidated input); resource leaks; backward compatibility (public API, schema, migrations, wire formats); and whether changed behaviour is covered by tests. Every finding needs a concrete failing scenario: inputs/state → wrong result.
@@ -86,22 +85,41 @@ Quote the spec line for each. End with a table: requirement → done / partial /
 
 ## 6. Report
 
-Output exactly this structure:
+Start with a Markdown summary panel so readers can see whether changes are needed before reading the details. Keep findings grouped by axis and sorted by severity within each axis. Count the findings that remain after verification and deduplication.
+
+- For each reviewed axis, use **Changes needed** if it contains a blocker or major finding, **Pass with comments** if it contains only minor or nit findings, and **Pass** if it has no findings. Show severity counts from highest to lowest and omit zero counts. Use `0` for a clean axis and `—` for a skipped axis.
+- If any axis needs changes, the overall outcome is **Changes needed**. Otherwise, use **Pass with comments** or **Pass** based on the findings, adding `on reviewed axes` if Spec was skipped.
+- Use a clickable `path:line` link when the review surface supports a verified file or diff link. Otherwise show the same location in inline code. Include the impact and its evidence together in a short paragraph, then give a concrete suggested fix.
+
+Use this structure, repeating the finding block as needed:
 
     ## Review since <ref> (<short BASE sha>, <N> commits, uncommitted: yes|no)
 
-    ## Correctness — <Pass | Pass with comments | Changes needed>
-    <findings, by severity, or "No findings">
+    **Outcome** <overall outcome>
 
-    ## Standards — <verdict>
-    <findings>
+    | Area | Status | Findings |
+    | --- | --- | --- |
+    | Correctness | <status> | <counts> |
+    | Standards | <status> | <counts> |
+    | Spec | <status or Skipped: no spec available> | <counts> |
 
-    ## Spec — <verdict | Skipped: no spec available>
-    <findings, then the requirement table>
+    ### Correctness
 
-    **Summary:** <findings per axis>; worst per axis: <one each>.
+    #### <Severity> · <plain-language title>
 
-Do not rerank across axes. Offer to fix specific findings; do not fix anything unprompted.
+    **Where** <path:line> · **Confidence** <High | Medium | Low>
+
+    <Impact and evidence.>
+
+    **Suggested fix** <one sentence>
+
+    ### Standards
+    <finding blocks or "No findings.">
+
+    ### Spec
+    <finding blocks or "No findings.", then the requirement table, or "Skipped: no spec available.">
+
+Use `No findings.` in any reviewed section without findings. Offer to fix specific findings; do not fix anything unprompted.
 
 ## Why separate axes
 
